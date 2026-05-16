@@ -18,11 +18,24 @@ export function createDeck() {
   );
 }
 
-export function shuffleDeck(deck, random = Math.random) {
+export function shuffleDeck(deck, randomFn = undefined) {
   const shuffled = [...deck];
 
+  let randomValues = null;
+  if (!randomFn) {
+    randomValues = new Uint32Array(shuffled.length);
+    crypto.getRandomValues(randomValues);
+  }
+
   for (let index = shuffled.length - 1; index > 0; index -= 1) {
-    const swapIndex = Math.floor(random() * (index + 1));
+    let random;
+    if (randomFn) {
+      random = randomFn();
+    } else {
+      random = randomValues[index] / (0xffffffff + 1);
+    }
+
+    const swapIndex = Math.floor(random * (index + 1));
     [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
   }
 

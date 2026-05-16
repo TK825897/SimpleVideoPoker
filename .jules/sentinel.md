@@ -1,0 +1,4 @@
+## 2024-05-16 - Insecure Randomness in Deck Shuffling
+**Vulnerability:** Weak random number generation (`Math.random()`) was used in `src/game/cards.js` to shuffle the poker deck.
+**Learning:** This is a gambling/casino game where card outcomes must be unpredictable. `Math.random()` is not cryptographically secure and the initial state of its PRNG could potentially be inferred or manipulated, leading to predictable hands. The Web Crypto API (`crypto.getRandomValues()`) should be used for applications like games where randomness is critical.
+**Prevention:** Always use cryptographically secure PRNGs (CSPRNG) like `crypto.getRandomValues()` or a reliable server-side entropy source for critical randomness like deck shuffling, rather than standard `Math.random()`.
