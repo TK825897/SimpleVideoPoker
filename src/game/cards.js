@@ -18,7 +18,15 @@ export function createDeck() {
   );
 }
 
-export function shuffleDeck(deck, random = Math.random) {
+// 🛡️ Sentinel: Math.random() is not cryptographically secure for game logic (e.g. deck shuffling).
+// Replacing with crypto.getRandomValues() to prevent predictability.
+function secureRandom() {
+  const array = new Uint32Array(1);
+  crypto.getRandomValues(array);
+  return array[0] / (0xffffffff + 1);
+}
+
+export function shuffleDeck(deck, random = secureRandom) {
   const shuffled = [...deck];
 
   for (let index = shuffled.length - 1; index > 0; index -= 1) {
