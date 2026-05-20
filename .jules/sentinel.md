@@ -1,0 +1,4 @@
+## 2024-03-24 - Cryptographically Insecure PRNG in Game Logic
+**Vulnerability:** The deck shuffling algorithm (`shuffleDeck` in `src/game/cards.js`) relied on `Math.random()`. Since `Math.random()` does not provide cryptographically secure random numbers, it is possible for a dedicated attacker to predict the sequence of generated numbers and therefore predict the entire shuffled deck, breaking the fundamental fairness and security of a poker game.
+**Learning:** Even in local or client-side game logic, any feature relying on randomness for fairness (like shuffling cards, rolling dice, etc.) must use a secure random number generator. `Math.random()` should be strictly avoided for such logic.
+**Prevention:** Always use `crypto.getRandomValues()` to generate random values for security-critical logic, including game fairness.
