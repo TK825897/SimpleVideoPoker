@@ -1,0 +1,4 @@
+## 2026-05-24 - Predictable Randomness in Game Logic
+**Vulnerability:** The game used `Math.random()` as the default random number generator for shuffling the deck of cards in `src/game/cards.js`.
+**Learning:** `Math.random()` is not cryptographically secure, meaning its output can be predicted by an attacker who observes enough generated values. In games involving randomness with financial elements (like video poker), predicting the deck order allows players to cheat. The vulnerability existed because `Math.random()` is the standard, easy-to-reach tool for randomness in JavaScript, but it's unsafe for security-sensitive logic.
+**Prevention:** Always use cryptographically secure pseudo-random number generators (CSPRNGs) like `window.crypto.getRandomValues()` for security-critical logic, such as shuffling decks, generating tokens, or cryptography.
