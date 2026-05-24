@@ -18,7 +18,16 @@ export function createDeck() {
   );
 }
 
-export function shuffleDeck(deck, random = Math.random) {
+// 🛡️ Sentinel: Cryptographically secure pseudo-random number generator
+// Math.random() is predictable and unsuitable for game logic like shuffling.
+// This function returns a float between 0 (inclusive) and 1 (exclusive), identical to Math.random().
+function secureRandom() {
+  const array = new Uint32Array(1);
+  window.crypto.getRandomValues(array);
+  return array[0] / (0xffffffff + 1);
+}
+
+export function shuffleDeck(deck, random = secureRandom) {
   const shuffled = [...deck];
 
   for (let index = shuffled.length - 1; index > 0; index -= 1) {
