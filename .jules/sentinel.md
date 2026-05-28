@@ -1,0 +1,4 @@
+## 2024-05-24 - Cryptographically Insecure PRNG in Deck Shuffling
+**Vulnerability:** The `shuffleDeck` function in `src/game/cards.js` uses `Math.random()` by default to shuffle the deck. `Math.random()` is not a cryptographically secure pseudorandom number generator (CSPRNG), making card generation predictable.
+**Learning:** In gambling or card games where randomness dictates payouts, using predictable PRNGs allows attackers to guess upcoming cards and manipulate bets for guaranteed wins. The codebase uses dependency injection for the random function to allow deterministic testing, which is good but defaults to insecure `Math.random()`.
+**Prevention:** Always use `crypto.getRandomValues()` for security-sensitive random number generation in browser environments instead of `Math.random()`. Maintain testability by allowing `randomFn` overrides but ensure the default is secure.
