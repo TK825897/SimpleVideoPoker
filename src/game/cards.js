@@ -18,7 +18,12 @@ export function createDeck() {
   );
 }
 
-export function shuffleDeck(deck, random = Math.random) {
+// Cryptographically secure PRNG for game logic to prevent predictability.
+function secureRandom() {
+  return crypto.getRandomValues(new Uint32Array(1))[0] / (0xffffffff + 1);
+}
+
+export function shuffleDeck(deck, random = secureRandom) {
   const shuffled = [...deck];
 
   for (let index = shuffled.length - 1; index > 0; index -= 1) {
