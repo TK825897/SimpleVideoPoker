@@ -1,0 +1,4 @@
+## 2024-05-24 - Predictable PRNG in Game Logic
+**Vulnerability:** The `shuffleDeck` function relied on `Math.random()` by default. While dependency injection was used to allow passing a custom random function (useful for deterministic testing), the default implementation used `Math.random()`, which is not cryptographically secure.
+**Learning:** `Math.random()` generates predictable sequences. In a gambling or game logic context (like shuffling cards), an attacker could potentially observe the sequence and predict future card draws, leading to an exploit.
+**Prevention:** Always default to a cryptographically secure pseudo-random number generator (CSPRNG), such as `crypto.getRandomValues()` in browser environments or `crypto.randomInt` in Node.js, when generating random numbers for security-critical or fair-play components.
