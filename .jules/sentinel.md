@@ -1,0 +1,4 @@
+## 2024-03-24 - [Insecure PRNG for Deck Shuffling]
+**Vulnerability:** The deck shuffling algorithm (`shuffleDeck` in `src/game/cards.js`) relied on `Math.random()` to generate random numbers for shuffling.
+**Learning:** `Math.random()` is not cryptographically secure, meaning its pseudo-random sequence could potentially be predicted, especially critical in a game of chance like video poker where predicting card outcomes enables exploitation. The underlying issue is that default RNG is often not suitable for security or fair-game operations.
+**Prevention:** Always use cryptographically secure pseudo-random number generators (CSPRNG), such as `crypto.getRandomValues()` in the browser, for anything involving security, cryptography, or games of chance where outcome prediction is a vulnerability.
