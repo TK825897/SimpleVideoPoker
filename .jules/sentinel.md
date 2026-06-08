@@ -1,0 +1,4 @@
+## 2026-06-08 - Use cryptographically secure randomness for game logic
+**Vulnerability:** Game logic relies on `Math.random()` to shuffle the deck, which is a weak PRNG (Pseudo-Random Number Generator). Attackers could potentially observe a sequence of cards and predict future cards, gaining an unfair advantage.
+**Learning:** Standard library random generators (like `Math.random()`) are generally not suitable for security-sensitive applications or games where unpredictability is essential for fair play. They use predictable algorithms like V8's XorShift128+.
+**Prevention:** Always use a cryptographically secure PRNG (like `crypto.getRandomValues()`) when shuffling decks or performing any actions where unpredictability is vital to game security or fairness. Provide a custom dependency injection path to override for tests.
