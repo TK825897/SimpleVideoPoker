@@ -1,0 +1,4 @@
+## 2024-11-13 - Insecure Randomness in Game Logic
+**Vulnerability:** The `shuffleDeck` function in `src/game/cards.js` uses `Math.random()` by default to shuffle the deck. `Math.random()` is not a cryptographically secure pseudorandom number generator (CSPRNG), making the deck shuffling predictable if the internal state of the PRNG is discovered or guessed.
+**Learning:** In games involving chance or wagers, even purely client-side local games, predictability completely breaks the integrity of the game. Deterministic testing setups might mask this if the dependency injection default is overlooked.
+**Prevention:** Always use `crypto.getRandomValues()` instead of `Math.random()` for any logic where unpredictability is a security or functional requirement, such as shuffling decks or rolling dice.
