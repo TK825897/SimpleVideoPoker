@@ -18,7 +18,15 @@ export function createDeck() {
   );
 }
 
-export function shuffleDeck(deck, random = Math.random) {
+// 🛡️ Sentinel: Cryptographically secure PRNG for game logic
+function secureRandom() {
+  // Generate a random 32-bit unsigned integer and normalize to [0, 1)
+  const array = new Uint32Array(1);
+  crypto.getRandomValues(array);
+  return array[0] / 4294967296;
+}
+
+export function shuffleDeck(deck, random = secureRandom) {
   const shuffled = [...deck];
 
   for (let index = shuffled.length - 1; index > 0; index -= 1) {
