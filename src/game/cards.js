@@ -18,7 +18,14 @@ export function createDeck() {
   );
 }
 
-export function shuffleDeck(deck, random = Math.random) {
+const secureRandom = () => {
+  const array = new Uint32Array(1);
+  crypto.getRandomValues(array);
+  return array[0] / (0xffffffff + 1);
+};
+
+// 🛡️ Sentinel: Used cryptographically secure PRNG to prevent deck predictability
+export function shuffleDeck(deck, random = secureRandom) {
   const shuffled = [...deck];
 
   for (let index = shuffled.length - 1; index > 0; index -= 1) {

@@ -1,0 +1,4 @@
+## 2026-06-18 - [Insecure Randomness in Deck Shuffling]
+**Vulnerability:** The `shuffleDeck` function in `src/game/cards.js` relied on `Math.random()`, which is not cryptographically secure, making the resulting deck permutations potentially predictable.
+**Learning:** `Math.random()` provides a predictable PRNG sequence, meaning that for games like Video Poker, an attacker could predict upcoming cards and manipulate gameplay outcomes.
+**Prevention:** Use `crypto.getRandomValues()` for game logic involving randomness, such as card shuffling or dice rolling, to ensure the outcome cannot be predicted. Provide a secure wrapper for `crypto.getRandomValues()` if generating a float [0,1) is required.
