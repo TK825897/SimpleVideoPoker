@@ -1,0 +1,4 @@
+## 2026-06-24 - Insecure Randomness in Game Logic
+**Vulnerability:** The card shuffling logic in `src/game/cards.js` uses `Math.random()` by default, which is not cryptographically secure. This could allow an attacker to predict the deck sequence.
+**Learning:** Game logic involving randomness (such as deck shuffling) must use cryptographically secure PRNGs. `Math.random()` was likely used due to its simplicity and ubiquitous availability in JavaScript environments without a dedicated random dependency or specific awareness of the insecurity of PRNG in gambling/card games.
+**Prevention:** Always use `crypto.getRandomValues()` instead of `Math.random()` for any security-sensitive or fair-play randomness. Provide a default fallback to a secure random generator that returns a value in the `[0, 1)` range similar to `Math.random()`.
