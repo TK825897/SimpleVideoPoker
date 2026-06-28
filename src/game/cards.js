@@ -18,7 +18,14 @@ export function createDeck() {
   );
 }
 
-export function shuffleDeck(deck, random = Math.random) {
+function secureRandom() {
+  // Use crypto.getRandomValues to generate a cryptographically secure random number between 0 and 1
+  const array = new Uint32Array(1);
+  crypto.getRandomValues(array);
+  return array[0] / (0xffffffff + 1);
+}
+
+export function shuffleDeck(deck, random = secureRandom) {
   const shuffled = [...deck];
 
   for (let index = shuffled.length - 1; index > 0; index -= 1) {
